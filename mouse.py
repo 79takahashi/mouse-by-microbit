@@ -31,20 +31,23 @@ try:
     ser.write("NData\n".encode("utf-8"))
     while True:
         line = ser.readline().decode('utf-8', errors='ignore').strip()
-        if line == "DOWN":
-            pyautogui.scroll(-100)
-        elif line == "UP":
-            pyautogui.scroll(100)
-        elif line == "p1":
-            pyautogui.hotkey("win","ctrl","t")
-        elif line.startswith("Temp"):
-            sys.stdout.write(
-                f"\rNow Temperature:{line[4:]} ({datetime.now().strftime("%Y-%m-%d %H:%M:%S")})"
-            )
-            sys.stdout.flush()
-        if time.time()-start>=10:
-            start=time.time()
-            ser.write("NData\n".encode("utf-8"))
+        try:
+            if line == "DOWN":
+                pyautogui.scroll(-100)
+            elif line == "UP":
+                pyautogui.scroll(100)
+            elif line == "p1":
+                pyautogui.hotkey("win","ctrl","t")
+            elif line.startswith("Temp"):
+                sys.stdout.write(
+                    f"\rNow Temperature:{line[4:]} ({datetime.now().strftime("%Y-%m-%d %H:%M:%S")})"
+                )
+                sys.stdout.flush()
+            if time.time()-start>=10:
+                start=time.time()
+                ser.write("NData\n".encode("utf-8"))
+        except pyautogui.FailSafeException:
+            pass
 except KeyboardInterrupt:
     print("\n終了します")
 finally:
